@@ -1,4 +1,5 @@
 import { Application } from "../models/application.model";
+import { Company } from "../models/company.model";
 import { Job } from "../models/job.model";
 import { ServiceError } from "./service-error";
 
@@ -101,7 +102,10 @@ export const getJobByIdService = async (jobId: string) => {
 };
 
 export const getAdminJobsService = async (adminId: string | undefined) => {
-  const jobs = await Job.find({ created_by: adminId });
+  const jobs = await Job.find({ created_by: adminId }).populate({
+    path: "company",
+    model: Company,
+  });
   if (!jobs.length) {
     throw new ServiceError(404, "No jobs found");
   }
